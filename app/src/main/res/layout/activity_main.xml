@@ -8,15 +8,33 @@
     android:padding="20dp"
     android:fitsSystemWindows="true">
 
-    <TextView
-        android:id="@+id/titleText"
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="TO-D15"
-        android:textSize="50sp"
-        android:textStyle="bold"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
         android:layout_marginBottom="20dp"
-        android:padding="18dp"/>
+        android:padding="18dp">
+
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="TO-D15"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/calculatorButton"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/ic_calculator"
+            android:contentDescription="Calculator"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+
+    </LinearLayout>
 
     <ScrollView
         android:layout_width="match_parent"

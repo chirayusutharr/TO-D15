@@ -10,8 +10,11 @@ import java.time.format.DateTimeFormatter
 import androidx.appcompat.app.AppCompatActivity
 import android.app.AlertDialog
 import java.sql.Date
+import android.widget.ImageButton
+import android.content.Intent
 
 class MainActivity : AppCompatActivity() {
+
     private lateinit var taskContainer: LinearLayout
 
     fun addTaskToScreen(task: String, date: String) {
@@ -79,6 +82,8 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         val button = findViewById<Button>(R.id.addButton)
+        val calculatorButton =
+            findViewById<ImageButton>(R.id.calculatorButton)
 
         val input = findViewById<EditText>(R.id.taskInput)
         taskContainer = findViewById(R.id.taskLayout)
@@ -119,6 +124,12 @@ class MainActivity : AppCompatActivity() {
                 input.text.clear()
             }
 
+        }
+        calculatorButton.setOnClickListener {
+
+            val intent = Intent(this, CalculatorActivity::class.java)
+
+            startActivity(intent)
         }
 
     }
